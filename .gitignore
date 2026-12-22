@@ -1,0 +1,13 @@
+# Results and environments of a used checkout
+runs/
+.venv/
+venv/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Never publish an LLM key or server settings
+llm.env
+remote.ini
+server-slurm.ini

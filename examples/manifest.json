@@ -1,0 +1,11 @@
+{
+ "schema": "cafes.planner-examples.v1",
+ "studies": [
+  {
+   "study_id": "example-honeycomb-afm",
+   "name": "Honeycomb AFM · 239 points",
+   "cases": 239,
+   "source": "https://github.com/lith0419/CAFES/tree/main/examples"
+  }
+ ]
+}
