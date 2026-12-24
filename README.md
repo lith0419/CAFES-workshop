@@ -5,16 +5,19 @@ Hands-on introduction to strong correlation and
 for Electronic Structure*) for graduate students in computational chemistry. No prior experience with multireference methods is
 assumed. All calculations run on one CPU core in seconds to about two minutes.
 
+Students start in the browser, without writing code, and use the notebooks to look inside and to
+check the results. Both work on the same saved Studies.
+
 ## Contents
 
 | Notebook | Topic | Time slot | Compute time* |
 | --- | --- | --- | --- |
-| `00_setup.ipynb` | Environment check, where results go, CAFES entry points | 10 min | 2 s |
-| `01_why_strong_correlation.ipynb` | H₂ and N₂ bond breaking with plain PySCF: RHF/UHF/FCI, CCSD(T) failure, natural occupations | 20 min | 10 s |
-| `02_cafes_adaptive_scan.ipynb` | Single CAFES calculation and its records; adaptive N₂ Study: diagnostics → routing → active-space review → CASSCF + NEVPT2; spot check against PySCF | 25 min | 35 s |
-| `03_pes_correlation_map.ipynb` | The core case: 5 × 5 H₂O double-dissociation surface, checked by symmetry, against FCI reference energies (mean error, largest error, nonparallelity error) and at held-out geometries (interpolation error) | 30 min | 80 s |
+| `00_setup.ipynb` | Environment check; first adaptive Study (H₂) in the Web interface: plan, run, approve, plot; where results go | 20 min | 15 s |
+| `01_why_strong_correlation.ipynb` | H₂ and N₂ bond breaking with plain PySCF: RHF/UHF/FCI, CCSD(T) failure, natural occupations | 15 min | 10 s |
+| `02_cafes_adaptive_scan.ipynb` | Adaptive N₂ Study: diagnostics → routing → active-space review → CASSCF + NEVPT2. Run and approve in the browser; evidence and spot check against PySCF in the notebook | 25 min | 35 s |
+| `03_pes_correlation_map.ipynb` | The core case: 5 × 5 H₂O double-dissociation surface, checked by symmetry, against FCI reference energies (mean error, largest error, nonparallelity error) and at held-out geometries (interpolation error) | 25 min | 80 s |
 | `04_bonus_avoided_crossing_lif.ipynb` | *(homework)* LiF ionic–covalent avoided crossing with SA-CASSCF; estimate of the electronic coupling | homework | 4 s |
-| `05_model_hamiltonians.ipynb` | Hubbard dimer vs exact result; 6-site extended Hubbard ring U–V scan with automatic grid refinement; saved honeycomb DMET example; Web UI | 20 min | 90–140 s |
+| `05_model_hamiltonians.ipynb` | Hubbard dimer vs exact result; 6-site extended Hubbard ring U–V scan with automatic grid refinement; saved honeycomb DMET example; the same map in the browser | 20 min | 90–140 s |
 
 \* Measured on one core (`OMP_NUM_THREADS=1`) of a laptop. Older laptops may need
 about twice as long.
@@ -23,12 +26,12 @@ Suggested schedule:
 
 | Minutes | Activity | What students decide or check |
 | --- | --- | --- |
-| 0–10 | Introduction, notebook 00 | Can I reproduce a known result here? |
-| 10–30 | Notebook 01 | Which part of the CCSD(T) curve is unreliable, and how do I notice? |
-| 30–55 | Notebook 02 | Would I approve these active spaces? (Write one sentence; notebook 03 returns to it.) |
-| 55–60 | Break (leave the kernels running) | |
-| 60–90 | Notebook 03 | Vote: smaller average error or more consistent error? Where would one more calculation help most? |
-| 90–110 | Notebook 05 with the Web interface | Where did the refinement spend its points, and what is still unresolved? |
+| 0–20 | Introduction, notebook 00: H₂ in the browser | Which points changed their method, and why did CAFES stop for me? |
+| 20–35 | Notebook 01 | Which part of the CCSD(T) curve is unreliable, and how do I notice? |
+| 35–60 | Notebook 02: N₂ in the browser, evidence in the notebook | Would I approve these active spaces? (Write one sentence; notebook 03 returns to it.) |
+| 60–65 | Break (leave the kernels running) | |
+| 65–90 | Notebook 03 | Vote: smaller average error or more consistent error? Where would one more calculation help most? |
+| 90–110 | Notebook 05 | Where did the refinement spend its points, and what is still unresolved? |
 | 110–120 | Closing discussion | see below |
 
 **Closing question.** A calculation can converge, pass every automated check, and still
@@ -40,7 +43,7 @@ while the scan runs. The saved DMET example can be left for later.
 Notebook 04 is homework.
 
 `cafes_workshop.py` holds small helpers the notebooks import (waiting for a
-background Study, stripping units, printing tables, starting the Web interface).
+background Study, approving active spaces, stripping units, printing tables, starting the Web interface).
 `check_env.py` is the environment check that notebook 00 runs,
 `execute_notebooks.py` refreshes the executed copies, and `requirements.txt` lists what pip installs.
 `data/` holds the FCI reference energies of H₂O for notebook 03 and the script that calculated them.
@@ -79,14 +82,14 @@ about 450 MB), which is slow when a whole room downloads at once.
    OMP_NUM_THREADS=1 jupyter lab
    ```
 
-   Send the `SUMMARY` line of `check_env.py` to the instructors before the
-   session.
+   `check_env.py` should end with `SUMMARY: ALL CHECKS PASSED`. If it does not,
+   ask the instructors for help before the session.
 
 Results go to `runs/` in this folder, or to `$PYSCF_AGENT_RUNS_DIR` if set.
 
-**Web interface.** The last code cell of notebook 05 (`start_web_ui()`) starts
-the CAFES Web interface on the student's laptop and shows a link that opens it.
-It stops together with the notebook kernel.
+**Web interface.** `start_web_ui()` in notebooks 00, 02 and 05 starts the CAFES Web interface on the
+student's laptop and shows a link that opens it. Each notebook starts its own copy, which stops
+together with the notebook kernel; all of them show the Studies in `runs/`.
 
 **Python version.** CAFES needs Python 3.10 or newer, and 3.12 works on every
 platform (Intel Macs have no prebuilt packages for 3.14 yet); `python3 --version`
@@ -99,6 +102,27 @@ step 2 with that Python. Conda is used here only to provide Python; CAFES
 itself is still installed with pip.
 
 PySCF does not run natively on Windows; Windows users need WSL2.
+
+## For instructors: enabling the language model
+
+The language model is optional. All workshop calculations run locally without an API key.
+
+1. Choose how students get access. Check the rules of your provider first: OpenAI, for example,
+   [does not support sharing API keys](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety).
+   - *Demonstrate it yourself*: use your own key on the projector. Students skip the step.
+   - *One key per student*: with OpenAI, create a separate project, set a monthly spending limit with
+     hard enforcement, and invite the students to it. Each student creates their own key there.
+   - *University gateway*: if your university offers an OpenAI-compatible service, students use the
+     credentials that it gives them.
+2. Set the provider URL and model name in `cafes_workshop.py`. The provider must accept OpenAI-style
+   `chat/completions` requests. Check that its rate limits allow the whole class to send a request at
+   the same time; otherwise let students take turns.
+3. Test the Planner exercise in notebook 02 before the session, with a key like the ones students get.
+4. After the workshop, revoke the keys that were created for it.
+
+Students paste their key into the optional cell of notebook 02, which hides the input and does not save
+it; `clear_llm()` removes it from the running notebook. Do not put a key into a notebook, a slide or a
+repository. A student's sentence and Study draft are sent to the provider that you choose.
 
 ## After the workshop: your own server
 
@@ -126,6 +150,8 @@ refresh its executed copy:
 ```bash
 OMP_NUM_THREADS=1 python execute_notebooks.py 02_cafes_adaptive_scan.ipynb
 ```
+
+For notebook 00, first do its browser steps, so that its last cell has a Study to list.
 
 The script removes the personal link of the Web interface from the copy. Do not
 publish a copy saved from JupyterLab, which still contains it.

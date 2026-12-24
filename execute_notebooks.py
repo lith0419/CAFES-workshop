@@ -5,7 +5,8 @@ Run from this folder, after editing a notebook:
     OMP_NUM_THREADS=1 python execute_notebooks.py 02_cafes_adaptive_scan.ipynb
 
 The link of start_web_ui() gives access to a running server, so it is removed
-from the saved copies.
+from the saved copies. Cells with the tag "skip-execution", which wait for input,
+are not run.
 """
 
 from __future__ import annotations
@@ -46,7 +47,8 @@ def main() -> None:
         notebook = nbformat.read(path, as_version=4)
         started = time.monotonic()
         NotebookClient(
-            notebook, timeout=1800, kernel_name='python3', resources={'metadata': {'path': str(path.resolve().parent)}},
+            notebook, timeout=1800, kernel_name='python3', skip_cells_with_tag='skip-execution',
+            resources={'metadata': {'path': str(path.resolve().parent)}},
         ).execute()
         remove_access_links(notebook)
         nbformat.write(notebook, arguments.output_dir / path.name)
