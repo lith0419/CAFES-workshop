@@ -6,6 +6,6 @@
 #
 # Needs Python 3.10 or newer on Linux or macOS (Windows: WSL2).
 # After changing the CAFES version, run all notebooks again (see README.md).
-pyscf-agent==0.3.1rc6
+pyscf-agent==0.3.1rc8
 jupyterlab>=4
 ipykernel
