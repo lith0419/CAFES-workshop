@@ -6,6 +6,12 @@
    "name": "Honeycomb AFM · 239 points",
    "cases": 239,
    "source": "https://github.com/lith0419/CAFES/tree/main/examples"
+  },
+  {
+   "study_id": "example-honeycomb-cdw",
+   "name": "Honeycomb CDW · 84 points",
+   "cases": 84,
+   "source": "https://github.com/lith0419/CAFES/tree/main/examples"
   }
  ]
 }
